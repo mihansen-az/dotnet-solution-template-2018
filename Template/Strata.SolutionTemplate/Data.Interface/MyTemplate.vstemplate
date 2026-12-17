@@ -1,0 +1,25 @@
+<VSTemplate Version="3.0.0" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005" Type="Project">
+  <TemplateData>
+    <Name>Data.Interface</Name>
+    <Description>Generic Data Interface Template</Description>
+    <Icon>__TemplateIcon.ico</Icon>
+    <ProjectType>CSharp</ProjectType>
+    <ProjectSubType></ProjectSubType>
+    <SortOrder>1000</SortOrder>
+    <CreateNewFolder>true</CreateNewFolder>
+    <DefaultName>Data.Interface</DefaultName>
+    <ProvideDefaultName>true</ProvideDefaultName>
+    <CreateInPlace>true</CreateInPlace>
+    <LocationField>Enabled</LocationField>
+    <EnableLocationBrowseButton>true</EnableLocationBrowseButton>
+  </TemplateData>
+  <TemplateContent>
+    <Project TargetFileName="$basenamespace$.Data.Interface.csproj" File="Data.Interface.csproj" ReplaceParameters="true">
+      <ProjectItem ReplaceParameters="true" TargetFileName="I$defaultclassname$.cs">IDemo.cs</ProjectItem>
+    </Project>
+  </TemplateContent>
+  <WizardExtension>
+    <Assembly>Strata.SolutionTemplate.Wizard.Data.Interface, Version=1.0.0.0, Culture=Neutral, PublicKeyToken=f487c187e1c9dda8</Assembly>
+    <FullClassName>Strata.SolutionTemplate.Wizard.DataInterfaceWizard</FullClassName>
+  </WizardExtension>
+</VSTemplate>

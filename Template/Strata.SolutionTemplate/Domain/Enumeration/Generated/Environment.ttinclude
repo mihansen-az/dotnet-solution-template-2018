@@ -1,0 +1,6 @@
+﻿<#
+  // Values below are filled in by the solution wizard when the project is created.
+  const string DatabaseConnectionString = @"$databaseconnectionstring$";
+  const string EnumAttributeNamespace = "$utilitynamespace$.Enumeration.Attribute";
+  const string EnumNamespace = "$basenamespace$.Domain.Enumeration";
+#>

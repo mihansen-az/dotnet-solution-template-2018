@@ -1,0 +1,6 @@
+﻿<#
+  // Local development values. Point this at a database created from the Database project.
+  const string DatabaseConnectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=SampleDatabase;Integrated Security=True";
+  const string EnumAttributeNamespace = "Strata.Utility.Enumeration.Attribute";
+  const string EnumNamespace = "Domain.Enumeration";
+#>

@@ -1,0 +1,26 @@
+<VSTemplate Version="3.0.0" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005" Type="Project">
+  <TemplateData>
+    <Name>Interface</Name>
+    <Description>Generic Interface Template</Description>
+    <Icon>__TemplateIcon.ico</Icon>
+    <ProjectType>CSharp</ProjectType>
+    <ProjectSubType></ProjectSubType>
+    <SortOrder>1000</SortOrder>
+    <CreateNewFolder>true</CreateNewFolder>
+    <DefaultName>Interface</DefaultName>
+    <ProvideDefaultName>true</ProvideDefaultName>
+    <CreateInPlace>true</CreateInPlace>
+    <LocationField>Enabled</LocationField>
+    <EnableLocationBrowseButton>true</EnableLocationBrowseButton>
+  </TemplateData>
+  <TemplateContent>
+    <Project TargetFileName="$basenamespace$.Domain.Interface.csproj" File="Interface.csproj" ReplaceParameters="true">
+      <ProjectItem ReplaceParameters="true" TargetFileName="I$defaultclassname$Object.cs">IDemoObject.cs</ProjectItem>
+    </Project>
+  </TemplateContent>
+  <WizardExtension>
+    <Assembly>Strata.SolutionTemplate.Wizard.Domain.Interface, Version=1.0.0.0, Culture=Neutral, PublicKeyToken=1ed521a1bb12da74</Assembly>
+    <FullClassName>Strata.SolutionTemplate.Wizard.DomainInterfaceWizard</FullClassName>
+  </WizardExtension>
+
+</VSTemplate>

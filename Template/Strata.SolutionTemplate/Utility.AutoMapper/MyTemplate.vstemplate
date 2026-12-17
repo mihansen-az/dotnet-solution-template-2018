@@ -1,0 +1,28 @@
+<VSTemplate Version="3.0.0" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005" Type="Project">
+  <TemplateData>
+    <Name>Utility.AutoMapper</Name>
+    <Description>AutoMapper Utility Project</Description>
+    <Icon>__TemplateIcon.ico</Icon>
+    <ProjectType>CSharp</ProjectType>
+    <ProjectSubType></ProjectSubType>
+    <SortOrder>1000</SortOrder>
+    <CreateNewFolder>true</CreateNewFolder>
+    <DefaultName>Utility.AutoMapper</DefaultName>
+    <ProvideDefaultName>true</ProvideDefaultName>
+    <CreateInPlace>true</CreateInPlace>
+    <LocationField>Enabled</LocationField>
+    <EnableLocationBrowseButton>true</EnableLocationBrowseButton>
+  </TemplateData>
+  <TemplateContent>
+    <Project TargetFileName="$utilitynamespace$.AutoMapper.csproj" File="Utility.AutoMapper.csproj" ReplaceParameters="true">
+      <ProjectItem ReplaceParameters="true" TargetFileName="Configurator.cs">Configurator.cs</ProjectItem>
+      <ProjectItem ReplaceParameters="true" TargetFileName="IHaveCustomMappings.cs">IHaveCustomMappings.cs</ProjectItem>
+      <ProjectItem ReplaceParameters="true" TargetFileName="IMapFrom.cs">IMapFrom.cs</ProjectItem>
+      <ProjectItem ReplaceParameters="true" TargetFileName="IMapTo.cs">IMapTo.cs</ProjectItem>
+    </Project>
+  </TemplateContent>
+  <WizardExtension>
+    <Assembly>Strata.SolutionTemplate.Wizard.Utility.AutoMapper, Version=1.0.0.0, Culture=Neutral, PublicKeyToken=88d6f86c8f171b0e</Assembly>
+    <FullClassName>Strata.SolutionTemplate.Wizard.UtilityAutoMapperWizard</FullClassName>
+  </WizardExtension>
+</VSTemplate>

@@ -1,0 +1,28 @@
+<VSTemplate Version="3.0.0" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005" Type="Project">
+  <TemplateData>
+    <Name>Business.Test</Name>
+    <Description>Generic Business Test Layer Template</Description>
+    <Icon>__TemplateIcon.ico</Icon>
+    <ProjectType>CSharp</ProjectType>
+    <ProjectSubType></ProjectSubType>
+    <SortOrder>1000</SortOrder>
+    <CreateNewFolder>true</CreateNewFolder>
+    <DefaultName>Business.Test</DefaultName>
+    <ProvideDefaultName>true</ProvideDefaultName>
+    <CreateInPlace>true</CreateInPlace>
+    <LocationField>Enabled</LocationField>
+    <EnableLocationBrowseButton>true</EnableLocationBrowseButton>
+  </TemplateData>
+  <TemplateContent>
+    <Project TargetFileName="$basenamespace$.Business.Test.csproj" File="Business.Test.csproj" ReplaceParameters="true">
+      <Folder Name="Mock" TargetFolderName="Mock">
+        <ProjectItem ReplaceParameters="true" TargetFileName="$defaultclassname$Mock.cs">DemoMock.cs</ProjectItem>
+      </Folder>
+      <ProjectItem ReplaceParameters="true" TargetFileName="$defaultclassname$Test.cs">DemoTest.cs</ProjectItem>
+    </Project>
+  </TemplateContent>
+  <WizardExtension>
+    <Assembly>Strata.SolutionTemplate.Wizard.Business.Test, Version=1.0.0.0, Culture=Neutral, PublicKeyToken=8b0d426b2b5a22cf</Assembly>
+    <FullClassName>Strata.SolutionTemplate.Wizard.BusinessTestWizard</FullClassName>
+  </WizardExtension>
+</VSTemplate>

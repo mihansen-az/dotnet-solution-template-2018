@@ -1,0 +1,92 @@
+﻿<#@ template debug="true" hostSpecific="true" #>
+<#@ output extension=".generated.cs" #>
+<#@ Assembly Name="EnvDTE" #>
+<#@ Assembly Name="System.Data" #>
+<#@ import namespace="EnvDTE" #>
+<#@ import namespace="System.Data" #>
+<#@ import namespace="System.Data.SqlClient" #>
+<#@ import namespace="System.IO" #>
+<#@ include file="Environment.ttinclude" #>
+<#
+  const string TableName = "ListItem";
+  const string TypeTableName = "ListItemType";
+  const string ColumnId = TableName + "Id";
+  const string TypeId = TypeTableName + "Id";
+  const string EnumName = "EnumName";
+  const string DisplayName = "DisplayName";
+  const string ColumnDescription = "Description";
+  const string SortOrder = "SortOrder";
+  const string IsActive = "IsActive";
+
+  var connectionString = DatabaseConnectionString;
+  var enumTypeName = Path.GetFileNameWithoutExtension(Host.TemplateFile);
+#>
+namespace <#=EnumNamespace#>
+{
+  using System.CodeDom.Compiler;
+  using System.ComponentModel;
+
+  using <#=EnumAttributeNamespace#>;
+
+  using DisplayName = <#=EnumAttributeNamespace#>.DisplayNameAttribute;
+
+  /// <summary>
+  /// <#= TableName #> auto generated enumeration
+  /// </summary>
+  [GeneratedCode("TextTemplatingFileGenerator", "10")]
+  public enum <#= enumTypeName #>
+  {
+<#
+    using (var connection = new SqlConnection(connectionString))
+    {
+      var commandString = string.Format("SELECT " + Environment.NewLine +
+                                        "  {0}.{1}, " + Environment.NewLine +
+                                        "  {0}.{2}, " + Environment.NewLine +
+                                        "  {0}.{3}, " + Environment.NewLine +
+                                        "  {0}.{4}, " + Environment.NewLine +
+                                        "  {0}.{5}, " + Environment.NewLine +
+                                        "  {0}.{6}  " + Environment.NewLine +
+                                        "FROM " + Environment.NewLine +
+                                        "  dbo.{0} " + Environment.NewLine +
+                                        "INNER JOIN dbo.{8} ON " + Environment.NewLine +
+                                        "  {0}.{7} = {8}.{7} " + Environment.NewLine +
+                                        "WHERE " + Environment.NewLine +
+                                        "  {8}.{2} = '{9}' " + Environment.NewLine +
+                                        "ORDER BY " + Environment.NewLine +
+                                        "  {5}, " + Environment.NewLine +
+                                        "  {1}",
+                                     
+                                        TableName,         // 0   - ListItem 
+                                        ColumnId,          // 1   - ListItemId
+                                        EnumName,          // 2   - EnumName
+                                        DisplayName,       // 3   - DisplayName,
+                                        ColumnDescription, // 4   - Description
+                                        SortOrder,         // 5   - SortOrder
+                                        IsActive,          // 6   - IsActive
+                                        TypeId,            // 7   - ListItemTypeId
+                                        TypeTableName,     // 8   - ListItemType
+                                        enumTypeName);     // 9   - ListItemTypeName
+
+      var command = new SqlCommand(commandString, connection);
+
+      connection.Open();
+
+      var reader = command.ExecuteReader();
+      var loop = reader.Read();
+
+      while(loop)
+      { #>
+    /// <summary>
+    /// <#= reader[EnumName] #> configuration setting.
+    /// </summary>
+    [Description("<#= reader[ColumnDescription].ToString() #>")] 
+    [DisplayName("<#= reader[DisplayName].ToString() #>")]
+    [SortOrder(<#= string.IsNullOrEmpty(reader[SortOrder].ToString()) ? "0" : reader[SortOrder].ToString() #>)]
+    [IsActive(<#= reader[IsActive].ToString().ToLower() #>)]
+    [Id(<#= reader[ColumnId].ToString() #>)]
+    <#= reader[EnumName].ToString() #><# loop = reader.Read(); #><#= loop ? "," + Environment.NewLine : string.Empty #>
+<#
+  }
+  }
+#>  }
+}

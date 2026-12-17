@@ -1,0 +1,91 @@
+<VSTemplate Version="3.0.0" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005" Type="Project">
+  <TemplateData>
+    <Name>.NET Core MVC</Name>
+    <Description>Generic .NET Core MVC Template</Description>
+    <Icon>__TemplateIcon.ico</Icon>
+    <ProjectType>CSharp</ProjectType>
+    <ProjectSubType>Web</ProjectSubType>
+    <SortOrder>1000</SortOrder>
+    <CreateNewFolder>true</CreateNewFolder>
+    <DefaultName>.NET Core MVC</DefaultName>
+    <ProvideDefaultName>true</ProvideDefaultName>
+    <CreateInPlace>true</CreateInPlace>
+    <LocationField>Enabled</LocationField>
+    <EnableLocationBrowseButton>true</EnableLocationBrowseButton>
+  </TemplateData>
+  <TemplateContent>
+    <Project TargetFileName="$basenamespace$.Web.csproj" File="DotNetCoreMvc.csproj" ReplaceParameters="true">
+      <Folder Name="assets" TargetFolderName="assets">
+        <Folder Name="less" TargetFolderName="less">
+          <Folder Name="common" TargetFolderName="common">
+            <ProjectItem ReplaceParameters="false" TargetFileName="color-palette.less">color-palette.less</ProjectItem>
+            <ProjectItem ReplaceParameters="false" TargetFileName="common.less">common.less</ProjectItem>
+          </Folder>
+        </Folder>
+        <Folder Name="ts" TargetFolderName="ts">
+          <Folder Name="global" TargetFolderName="global">
+            <ProjectItem ReplaceParameters="true" TargetFileName="capitalize.ts">capitalize.ts</ProjectItem>
+            <ProjectItem ReplaceParameters="true" TargetFileName="isInteger.ts">isInteger.ts</ProjectItem>
+            <ProjectItem ReplaceParameters="true" TargetFileName="setLastUpdatedTime.ts">setLastUpdatedTime.ts</ProjectItem>
+          </Folder>
+          <ProjectItem ReplaceParameters="true" TargetFileName="tsconfig.json">tsconfig.json</ProjectItem>
+        </Folder>
+      </Folder>
+      <Folder Name="Controllers" TargetFolderName="Controllers">
+        <ProjectItem ReplaceParameters="true" TargetFileName="ApiController.cs">ApiController.cs</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="BaseController.cs">BaseController.cs</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="$defaultclassname$Controller.cs">DemoController.cs</ProjectItem>
+      </Folder>
+      <Folder Name="gulp-tasks" TargetFolderName="gulp-tasks">
+        <ProjectItem ReplaceParameters="true" TargetFileName="clean-css.js">clean-css.js</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="clean-img.js">clean-img.js</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="clean-js.js">clean-js.js</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="clean-less.js">clean-less.js</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="clean-ts.js">clean-ts.js</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="copy-css.js">copy-css.js</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="copy-favicon.js">copy-favicon.js</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="copy-images.js">copy-images.js</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="copy-scripts.js">copy-scripts.js</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="global-ts.js">global-ts.js</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="less.js">less.js</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="other-ts.js">other-ts.js</ProjectItem>
+      </Folder>
+      <Folder Name="Properties" TargetFolderName="Properties">
+        <ProjectItem ReplaceParameters="true" TargetFileName="launchSettings.json">launchSettings.json</ProjectItem>
+      </Folder>
+      <Folder Name="Views" TargetFolderName="Views">
+        <Folder Name="Demo" TargetFolderName="$defaultclassname$">
+          <ProjectItem ReplaceParameters="true" TargetFileName="Index.cshtml">Index.cshtml</ProjectItem>
+        </Folder>
+        <Folder Name="Shared" TargetFolderName="Shared">
+          <ProjectItem ReplaceParameters="true" TargetFileName="_Breadcrumb.cshtml">_Breadcrumb.cshtml</ProjectItem>
+          <ProjectItem ReplaceParameters="true" TargetFileName="_Footer.cshtml">_Footer.cshtml</ProjectItem>
+          <ProjectItem ReplaceParameters="true" TargetFileName="_Layout.cshtml">_Layout.cshtml</ProjectItem>
+          <ProjectItem ReplaceParameters="true" TargetFileName="_NavigationBar.cshtml">_NavigationBar.cshtml</ProjectItem>
+        </Folder>
+        <ProjectItem ReplaceParameters="true" TargetFileName="_ViewImports.cshtml">_ViewImports.cshtml</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="_ViewStart.cshtml">_ViewStart.cshtml</ProjectItem>
+      </Folder>
+      <Folder Name="wwwroot" TargetFolderName="wwwroot">
+        <Folder Name="css" TargetFolderName="css">
+        </Folder>
+        <Folder Name="img" TargetFolderName="img">
+        </Folder>
+        <Folder Name="js" TargetFolderName="js">
+        </Folder>
+      </Folder>
+      <Folder Name="Models" TargetFolderName="Models" />
+      <ProjectItem ReplaceParameters="true" TargetFileName="appsettings.json">appsettings.json</ProjectItem>
+      <ProjectItem ReplaceParameters="true" TargetFileName="appsettings.Development.json">appsettings.Development.json</ProjectItem>
+      <ProjectItem ReplaceParameters="true" TargetFileName="gulp-config.json">gulp-config.json</ProjectItem>
+      <ProjectItem ReplaceParameters="true" TargetFileName="gulpfile.js">gulpfile.js</ProjectItem>
+      <ProjectItem ReplaceParameters="true" TargetFileName="Options.cs">Options.cs</ProjectItem>
+      <ProjectItem ReplaceParameters="true" TargetFileName="package.json">package.json</ProjectItem>
+      <ProjectItem ReplaceParameters="true" TargetFileName="Startup.cs">Startup.cs</ProjectItem>
+    </Project>
+  </TemplateContent>
+  <WizardExtension>
+    <Assembly>Strata.SolutionTemplate.Wizard.MVC, Version=1.0.0.0, Culture=Neutral, PublicKeyToken=3c561e4126efb951</Assembly>
+    <FullClassName>Strata.SolutionTemplate.Wizard.MvcWizard</FullClassName>
+  </WizardExtension>
+</VSTemplate>

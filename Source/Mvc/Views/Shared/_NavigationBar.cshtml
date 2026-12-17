@@ -1,0 +1,27 @@
+﻿<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+  <button class="navbar-toggler navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  
+  <a class="navbar-brand" href="@Url.Action("Index", "Demo").ToLower()">
+    <img alt="" id="CompanyHeader" src=''>    
+  </a>
+
+  <ul class="navbar-nav ml-auto" id="main-nav">
+    <li class="nav-item active">
+      <a class="nav-link" href="#">Home<span class="sr-only">(current)</span></a>
+    </li>
+  </ul>
+</nav>
+
+<script>
+  function activateMainNavItem(listItemId) {
+    $('#main-nav li').removeClass('active');
+
+    $('#main-nav li#' + listItemId).addClass('active');    
+  }
+
+  $(document).ready(function () {
+    $.get('@Url.Action("CompanyName", "Api")', function (data) { $('#CompanyHeader').attr("alt", data + " Header Image"); });
+  });
+</script>

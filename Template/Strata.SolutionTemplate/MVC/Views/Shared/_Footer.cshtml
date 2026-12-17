@@ -1,0 +1,16 @@
+﻿<footer>
+  <div class="container-fluid max-width">
+    <div class="row justify-content-between">
+      <div class="col align-self-start"></div>
+      <div class="col align-self-center" id="Copyright"></div>
+      <div class="align-right col align-self-end" id="LastUpdated"></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  $(document).ready(function() {
+    $.get('@Url.Action("Copyright",       "Api")', function (data) { $('#Copyright').text(data);   });
+    $.get('@Url.Action("LastUpdatedDate", "Api")', function (data) { $('#LastUpdated').text(data); });
+  });
+</script>

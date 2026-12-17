@@ -1,0 +1,23 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.vsix
+TestResults/
+packages/
+*.nupkg
+
+# Node / front-end build output
+node_modules/
+**/assets/ts/**/*.js
+*.js.map
+
+# SSDT
+*.dbmdl
+*.jfm

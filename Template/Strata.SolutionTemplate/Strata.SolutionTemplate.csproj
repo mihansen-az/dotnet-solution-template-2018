@@ -1,0 +1,176 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MinimumVisualStudioVersion>15.0</MinimumVisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectTypeGuids>{82b43b9b-a64c-4715-b499-d71e9ca2bd60};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <ProjectGuid>{C7DCEA86-E8A9-4021-954F-5FF1F1D7624A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Strata.SolutionTemplate</RootNamespace>
+    <AssemblyName>Strata.SolutionTemplate</AssemblyName>
+    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <GeneratePkgDefFile>false</GeneratePkgDefFile>
+    <IncludeAssemblyInVSIXContainer>false</IncludeAssemblyInVSIXContainer>
+    <IncludeDebugSymbolsInVSIXContainer>false</IncludeDebugSymbolsInVSIXContainer>
+    <IncludeDebugSymbolsInLocalVSIXDeployment>false</IncludeDebugSymbolsInLocalVSIXDeployment>
+    <CreateVsixContainer>false</CreateVsixContainer>
+    <DeployExtension>false</DeployExtension>
+    <DeployVSTemplates>false</DeployVSTemplates>
+    <CopyVsixManifestToOutput>false</CopyVsixManifestToOutput>
+    <CopyBuildOutputToOutputDirectory>false</CopyBuildOutputToOutputDirectory>
+    <CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Database\Database.sqlproj" />
+    <None Include="Domain\Enumeration\Generated\EnumGenerator.ttinclude">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Domain\Enumeration\Generated\Environment.ttinclude" />
+    <None Include="Properties\AssemblyInfo.cs" />
+    <None Include="Business\__TemplateIcon.ico" />
+    <None Include="Business\Business.csproj" />
+    <None Include="Business\Demo.cs" />
+    <None Include="Business\MyTemplate.vstemplate" />
+    <None Include="Business.Test\Mock\DemoMock.cs" />
+    <None Include="Business.Test\__TemplateIcon.ico" />
+    <None Include="Business.Test\Business.Test.csproj" />
+    <None Include="Business.Test\DemoTest.cs" />
+    <None Include="Business.Test\MyTemplate.vstemplate" />
+    <None Include="Data\Models\DemoObjectDataModel.cs" />
+    <None Include="Data\__TemplateIcon.ico" />
+    <None Include="Data\Data.csproj" />
+    <None Include="Data\Demo.cs" />
+    <None Include="Data\MyTemplate.vstemplate" />
+    <None Include="Data.Interface\__TemplateIcon.ico" />
+    <None Include="Data.Interface\Data.Interface.csproj" />
+    <None Include="Data.Interface\IDemo.cs" />
+    <None Include="Data.Interface\MyTemplate.vstemplate" />
+    <None Include="Domain\__TemplateIcon.ico" />
+    <None Include="Domain\DemoObject.cs" />
+    <None Include="Domain\Domain.csproj" />
+    <None Include="Domain\MyTemplate.vstemplate" />
+    <None Include="Domain.Interface\__TemplateIcon.ico" />
+    <None Include="Domain.Interface\IDemoObject.cs" />
+    <None Include="Domain.Interface\Interface.csproj" />
+    <None Include="Domain.Interface\MyTemplate.vstemplate" />
+    <None Include="MVC\assets\less\common\color-palette.less" />
+    <None Include="MVC\assets\less\common\common.less" />
+    <None Include="MVC\assets\ts\global\capitalize.ts" />
+    <None Include="MVC\assets\ts\global\isInteger.ts" />
+    <None Include="MVC\assets\ts\global\setLastUpdatedTime.ts" />
+    <None Include="MVC\assets\ts\tsconfig.json" />
+    <None Include="MVC\Controllers\ApiController.cs" />
+    <None Include="MVC\Controllers\BaseController.cs" />
+    <None Include="MVC\Controllers\DemoController.cs" />
+    <None Include="MVC\gulp-tasks\clean-css.js" />
+    <None Include="MVC\gulp-tasks\clean-img.js" />
+    <None Include="MVC\gulp-tasks\clean-js.js" />
+    <None Include="MVC\gulp-tasks\clean-less.js" />
+    <None Include="MVC\gulp-tasks\clean-ts.js" />
+    <None Include="MVC\gulp-tasks\copy-css.js" />
+    <None Include="MVC\gulp-tasks\copy-favicon.js" />
+    <None Include="MVC\gulp-tasks\copy-images.js" />
+    <None Include="MVC\gulp-tasks\copy-scripts.js" />
+    <None Include="MVC\gulp-tasks\global-ts.js" />
+    <None Include="MVC\gulp-tasks\less.js" />
+    <None Include="MVC\gulp-tasks\other-ts.js" />
+    <None Include="MVC\Properties\launchSettings.json" />
+    <None Include="MVC\Views\Demo\Index.cshtml" />
+    <None Include="MVC\Views\Shared\_Breadcrumb.cshtml" />
+    <None Include="MVC\Views\Shared\_Footer.cshtml" />
+    <None Include="MVC\Views\Shared\_Layout.cshtml" />
+    <None Include="MVC\Views\Shared\_NavigationBar.cshtml" />
+    <None Include="MVC\Views\_ViewImports.cshtml" />
+    <None Include="MVC\Views\_ViewStart.cshtml" />
+    <None Include="MVC\__TemplateIcon.ico" />
+    <None Include="MVC\appsettings.Development.json" />
+    <None Include="MVC\appsettings.json" />
+    <None Include="MVC\DotNetCoreMvc.csproj">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="MVC\gulp-config.json" />
+    <None Include="MVC\gulpfile.js" />
+    <None Include="MVC\MyTemplate.vstemplate">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="MVC\Options.cs" />
+    <None Include="MVC\package.json" />
+    <None Include="MVC\Startup.cs" />
+    <None Include="Utility.AutoMapper\__TemplateIcon.ico" />
+    <None Include="Utility.AutoMapper\Configurator.cs" />
+    <None Include="Utility.AutoMapper\IHaveCustomMappings.cs" />
+    <None Include="Utility.AutoMapper\IMapFrom.cs" />
+    <None Include="Utility.AutoMapper\IMapTo.cs" />
+    <None Include="Utility.AutoMapper\MyTemplate.vstemplate" />
+    <None Include="Utility.AutoMapper\Utility.AutoMapper.csproj" />
+    <None Include="WebApi\Controllers\ApiController.cs" />
+    <None Include="WebApi\Controllers\PublicController.cs" />
+    <None Include="WebApi\Properties\launchSettings.json" />
+    <None Include="WebApi\__TemplateIcon.ico" />
+    <None Include="WebApi\appsettings.Development.json" />
+    <None Include="WebApi\appsettings.json" />
+    <None Include="WebApi\DotNetCoreApi.csproj" />
+    <None Include="WebApi\MyTemplate.vstemplate" />
+    <None Include="WebApi\Startup.cs" />
+    <None Include="AssemblyInfo.cs" />
+    <VSTemplate Include="ProjectTemplate.vstemplate">
+      <OutputSubPath>Strata</OutputSubPath>
+      <SubType>Designer</SubType>
+    </VSTemplate>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="MVC\assets\img\" />
+    <Folder Include="MVC\wwwroot\css\" />
+    <Folder Include="MVC\wwwroot\img\" />
+    <Folder Include="MVC\wwwroot\js\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Database\DatabaseDeployment.publish.xml" />
+    <Content Include="Database\dbo\Functions\IsListItemOfType.sql" />
+    <Content Include="Database\dbo\PostDeployment\ListItemTemplate.sql" />
+    <Content Include="Database\dbo\StoredProcedures\ResetDatabase.sql" />
+    <Content Include="Database\dbo\Tables\ListItem.sql" />
+    <Content Include="Database\dbo\Tables\ListItemType.sql" />
+    <Content Include="Database\MyTemplate.vstemplate" />
+    <Content Include="Database\PostDeployment.sql" />
+    <Content Include="Database\__TemplateIcon.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets" Condition="'$(VSToolsPath)' != ''" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

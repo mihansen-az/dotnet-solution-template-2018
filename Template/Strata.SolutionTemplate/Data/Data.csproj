@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="6.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\$datainterfaceprojectname$\$datainterfaceprojectname$.csproj" />
+    <ProjectReference Include="..\$domaininterfaceprojectname$\$domaininterfaceprojectname$.csproj" />
+    <ProjectReference Include="..\$domainprojectname$\$domainprojectname$.csproj" />
+    <ProjectReference Include="..\$utilitynamespace$.AutoMapper\$utilitynamespace$.AutoMapper.csproj" />
+  </ItemGroup>
+
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="dotnet restore" />
+  </Target>
+
+</Project>

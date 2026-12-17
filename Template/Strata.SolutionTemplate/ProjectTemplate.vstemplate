@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<VSTemplate Version="3.0.0" Type="ProjectGroup" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005" xmlns:sdk="http://schemas.microsoft.com/developer/vstemplate-sdkextension/2010">
+  <TemplateData>
+    <Name>.NET Core Solution Template</Name>
+    <Description>.NET Core customizable generic template</Description>
+    <Icon></Icon>
+    <ProjectType>CSharp</ProjectType>
+    <ProjectSubType>Web</ProjectSubType>
+    <RequiredFrameworkVersion>2.0</RequiredFrameworkVersion>
+    <SortOrder>1000</SortOrder>
+    <TemplateID>88e1f8a6-5a4e-458d-a385-3f9924499547</TemplateID>
+    <CreateNewFolder>true</CreateNewFolder>
+    <DefaultName>MyProjectTemplate</DefaultName>
+    <ProvideDefaultName>true</ProvideDefaultName>
+  </TemplateData>
+  <TemplateContent>
+    <ProjectCollection>
+      <ProjectTemplateLink ProjectName="$businessprojectname$">
+        Business\MyTemplate.vstemplate
+      </ProjectTemplateLink>
+      <ProjectTemplateLink ProjectName="$businesstestprojectname$">
+        Business.Test\MyTemplate.vstemplate
+      </ProjectTemplateLink>
+      <ProjectTemplateLink ProjectName="$dataprojectname$">
+        Data\MyTemplate.vstemplate
+      </ProjectTemplateLink>
+      <ProjectTemplateLink ProjectName="$datainterfaceprojectname$">
+        Data.Interface\MyTemplate.vstemplate
+      </ProjectTemplateLink>
+      <ProjectTemplateLink ProjectName="$databaseprojectname$">
+        Database\MyTemplate.vstemplate
+      </ProjectTemplateLink>
+      <ProjectTemplateLink ProjectName="$domainprojectname$">
+        Domain\MyTemplate.vstemplate
+      </ProjectTemplateLink>
+      <ProjectTemplateLink ProjectName="$domaininterfaceprojectname$">
+        Domain.Interface\MyTemplate.vstemplate
+      </ProjectTemplateLink>
+      <ProjectTemplateLink ProjectName="$mvcprojectname$">
+        MVC\MyTemplate.vstemplate
+      </ProjectTemplateLink>
+      <ProjectTemplateLink ProjectName="$utilitynamespace$.AutoMapper">
+        Utility.AutoMapper\MyTemplate.vstemplate
+      </ProjectTemplateLink>
+      <ProjectTemplateLink ProjectName="$webapiprojectname$">
+        WebApi\MyTemplate.vstemplate
+      </ProjectTemplateLink>
+    </ProjectCollection>
+  </TemplateContent>
+  <WizardExtension>
+    <Assembly>Strata.SolutionTemplate.Wizard.Root, Version=1.0.0.0, Culture=Neutral, PublicKeyToken=d6d997c7ed917e17</Assembly>
+    <FullClassName>Strata.SolutionTemplate.Wizard.Root.RootWizard</FullClassName>
+  </WizardExtension>
+</VSTemplate>

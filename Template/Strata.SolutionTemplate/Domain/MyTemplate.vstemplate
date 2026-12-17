@@ -1,0 +1,31 @@
+<VSTemplate Version="3.0.0" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005" Type="Project">
+  <TemplateData>
+    <Name>Domain</Name>
+    <Description>Generic Domain Template</Description>
+    <Icon>__TemplateIcon.ico</Icon>
+    <ProjectType>CSharp</ProjectType>
+    <ProjectSubType></ProjectSubType>
+    <SortOrder>1000</SortOrder>
+    <CreateNewFolder>true</CreateNewFolder>
+    <DefaultName>Domain</DefaultName>
+    <ProvideDefaultName>true</ProvideDefaultName>
+    <CreateInPlace>true</CreateInPlace>
+    <LocationField>Enabled</LocationField>
+    <EnableLocationBrowseButton>true</EnableLocationBrowseButton>
+  </TemplateData>
+  <TemplateContent>
+    <Project TargetFileName="$basenamespace$.Domain.csproj" File="Domain.csproj" ReplaceParameters="true">
+      <Folder Name="Enumeration" TargetFolderName="Enumeration">
+        <Folder Name="Generated" TargetFolderName="Generated">
+          <ProjectItem ReplaceParameters="true" TargetFileName="EnumGenerator.ttinclude">EnumGenerator.ttinclude</ProjectItem>
+          <ProjectItem ReplaceParameters="true" TargetFileName="Environment.ttinclude">Environment.ttinclude</ProjectItem>
+        </Folder>
+      </Folder>
+      <ProjectItem ReplaceParameters="true" TargetFileName="$defaultclassname$Object.cs">DemoObject.cs</ProjectItem>
+    </Project>
+  </TemplateContent>
+  <WizardExtension>
+    <Assembly>Strata.SolutionTemplate.Wizard.Domain, Version=1.0.0.0, Culture=Neutral, PublicKeyToken=83ba65aab428cda5</Assembly>
+    <FullClassName>Strata.SolutionTemplate.Wizard.DomainWizard</FullClassName>
+  </WizardExtension>
+</VSTemplate>

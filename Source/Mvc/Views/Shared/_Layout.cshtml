@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title></title>
+
+    <environment names="Development">
+      <link rel="stylesheet" href='@Url.Content("~/css/bootstrap.css")' />
+      <link rel="stylesheet" href='@Url.Content("~/css/font-awesome.css")' />
+      <link rel="stylesheet" href='@Url.Content("~/css/global.css")' />
+    </environment>
+
+    <environment names="Staging,Production">
+      <link rel="stylesheet" href='@Url.Content("~/css/bootstrap.min.css")' />
+      <link rel="stylesheet" href='@Url.Content("~/css/font-awesome.min.css")' />
+      <link rel="stylesheet" href='@Url.Content("~/css/global.min.css")' />
+    </environment>
+
+    @await RenderSectionAsync("ComponentCss", false).ConfigureAwait(false)
+  </head>
+
+  <body>
+    <environment names="Development">
+      <script src='@Url.Content("~/js/jquery.js")'></script>
+      <script src='@Url.Content("~/js/popper.js")'></script>
+      <script src='@Url.Content("~/js/bootstrap.js")'></script>
+      <script src='@Url.Content("~/js/moment.js")'></script>
+      <script src='@Url.Content("~/js/global.js")'></script>
+    </environment>
+
+    <environment names="Staging,Production">
+      <script src='@Url.Content("~/js/jquery.min.js")'></script>
+      <script src='@Url.Content("~/js/popper.min.js")'></script>
+      <script src='@Url.Content("~/js/bootstrap.min.js")'></script>
+      <script src='@Url.Content("~/js/moment.min.js")'></script>
+      <script src='@Url.Content("~/js/global.min.js")'></script>
+    </environment>
+
+    <div class="flex-container">
+      @await Html.PartialAsync("_NavigationBar").ConfigureAwait(false)
+
+      <div class="container-fluid body-content">
+        @await Html.PartialAsync("_Breadcrumb").ConfigureAwait(false)
+
+        @RenderBody()
+      </div>
+
+      @await Html.PartialAsync("_Footer").ConfigureAwait(false)
+    </div>
+
+    @await RenderSectionAsync("ComponentScripts", false).ConfigureAwait(false)
+    @await RenderSectionAsync("Scripts", false).ConfigureAwait(false)
+
+    <script>
+      $(document).ready(function() {
+        $('a[href="@Url.Action(Convert.ToString(ViewContext.RouteData.Values["action"]), Convert.ToString(ViewContext.RouteData.Values["controller"])).ToLower()"]').closest('li').addClass('active');
+
+        $.get('@Url.Action("Title", "Api")', function (data) { $('title').text(data);        });
+      });
+    </script>
+  </body>
+</html>

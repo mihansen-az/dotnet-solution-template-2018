@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+    <Metadata>
+        <Identity Id="Strata.SolutionTemplate.Installer.f8b7429c-f9de-4ab8-a494-273f159c3a24" Version="1.0" Language="en-US" Publisher="Michael Hansen" />
+        <DisplayName>Solution Template Installer</DisplayName>
+        <Description xml:space="preserve">Generic .NET Core solution templates</Description>
+        <License>BlankLicenseAgreement.txt</License>
+    </Metadata>
+    <Installation>
+        <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[15.0]" />
+    </Installation>
+    <Dependencies>
+        <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" d:Source="Manual" Version="[4.5,)" />
+    </Dependencies>
+    <Assets>
+        <Asset Type="Microsoft.VisualStudio.ProjectTemplate" d:Source="Project" d:ProjectName="Strata.SolutionTemplate" d:TargetPath="|Strata.SolutionTemplate;TemplateProjectOutputGroup|" Path="ProjectTemplates" d:VsixSubPath="ProjectTemplates" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.SolutionTemplate.Wizard.Business" Path="|Strata.SolutionTemplate.Wizard.Business|" AssemblyName="|Strata.SolutionTemplate.Wizard.Business;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.SolutionTemplate.Wizard.Business.Test" Path="|Strata.SolutionTemplate.Wizard.Business.Test|" AssemblyName="|Strata.SolutionTemplate.Wizard.Business.Test;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.SolutionTemplate.Wizard.Common" Path="|Strata.SolutionTemplate.Wizard.Common|" AssemblyName="|Strata.SolutionTemplate.Wizard.Common;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.SolutionTemplate.Wizard.Data" Path="|Strata.SolutionTemplate.Wizard.Data|" AssemblyName="|Strata.SolutionTemplate.Wizard.Data;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.SolutionTemplate.Wizard.Data.Interface" Path="|Strata.SolutionTemplate.Wizard.Data.Interface|" AssemblyName="|Strata.SolutionTemplate.Wizard.Data.Interface;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.SolutionTemplate.Wizard.Database" Path="|Strata.SolutionTemplate.Wizard.Database|" AssemblyName="|Strata.SolutionTemplate.Wizard.Database;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.SolutionTemplate.Wizard.Domain" Path="|Strata.SolutionTemplate.Wizard.Domain|" AssemblyName="|Strata.SolutionTemplate.Wizard.Domain;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.SolutionTemplate.Wizard.Domain.Interface" Path="|Strata.SolutionTemplate.Wizard.Domain.Interface|" AssemblyName="|Strata.SolutionTemplate.Wizard.Domain.Interface;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.SolutionTemplate.Wizard.MVC" Path="|Strata.SolutionTemplate.Wizard.MVC|" AssemblyName="|Strata.SolutionTemplate.Wizard.MVC;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.SolutionTemplate.Wizard.Root" Path="|Strata.SolutionTemplate.Wizard.Root|" AssemblyName="|Strata.SolutionTemplate.Wizard.Root;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.SolutionTemplate.Wizard.Utility.AutoMapper" Path="|Strata.SolutionTemplate.Wizard.Utility.AutoMapper|" AssemblyName="|Strata.SolutionTemplate.Wizard.Utility.AutoMapper;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.SolutionTemplate.Wizard.WebApi" Path="|Strata.SolutionTemplate.Wizard.WebApi|" AssemblyName="|Strata.SolutionTemplate.Wizard.WebApi;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.Utility.Database" Path="|Strata.Utility.Database|" AssemblyName="|Strata.Utility.Database;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.Utility.FileSystem" Path="|Strata.Utility.FileSystem|" AssemblyName="|Strata.Utility.FileSystem;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.Utility.Template" Path="|Strata.Utility.Template|" AssemblyName="|Strata.Utility.Template;AssemblyName|" />
+        <Asset Type="Microsoft.VisualStudio.Assembly" d:Source="Project" d:ProjectName="Strata.Utility.VisualStudio" Path="|Strata.Utility.VisualStudio|" AssemblyName="|Strata.Utility.VisualStudio;AssemblyName|" />
+    </Assets>
+    <Prerequisites>
+        <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[15.0,16.0)" DisplayName="Visual Studio core editor" />
+    </Prerequisites>
+</PackageManifest>

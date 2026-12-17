@@ -1,0 +1,42 @@
+<VSTemplate Version="3.0.0" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005" Type="Project">
+  <TemplateData>
+    <Name>Database</Name>
+    <Description>Generic Database</Description>
+    <Icon>__TemplateIcon.ico</Icon>
+    <ProjectType>SQLDB</ProjectType>
+    <ProjectSubType></ProjectSubType>
+    <SortOrder>1000</SortOrder>
+    <CreateNewFolder>true</CreateNewFolder>
+    <DefaultName>Database</DefaultName>
+    <ProvideDefaultName>true</ProvideDefaultName>
+    <CreateInPlace>true</CreateInPlace>
+    <LocationField>Enabled</LocationField>
+    <EnableLocationBrowseButton>true</EnableLocationBrowseButton>
+  </TemplateData>
+  <TemplateContent>
+    <Project TargetFileName="$basenamespace$.Database.sqlproj" File="Database.sqlproj" ReplaceParameters="true">
+      <Folder Name="Properties" TargetFolderName="Properties" />
+      <Folder Name="dbo" TargetFolderName="dbo">
+        <Folder Name="Functions" TargetFolderName="Functions">
+          <ProjectItem ReplaceParameters="false" TargetFileName="IsListItemOfType.sql">IsListItemOfType.sql</ProjectItem>
+        </Folder>
+        <Folder Name="PostDeployment" TargetFolderName="PostDeployment">
+          <ProjectItem ReplaceParameters="false" TargetFileName="ListItemTemplate.sql">ListItemTemplate.sql</ProjectItem>
+        </Folder>
+        <Folder Name="StoredProcedures" TargetFolderName="StoredProcedures">
+          <ProjectItem ReplaceParameters="false" TargetFileName="ResetDatabase.sql">ResetDatabase.sql</ProjectItem>
+        </Folder>
+        <Folder Name="Tables" TargetFolderName="Tables">
+          <ProjectItem ReplaceParameters="false" TargetFileName="ListItem.sql">ListItem.sql</ProjectItem>
+          <ProjectItem ReplaceParameters="false" TargetFileName="ListItemType.sql">ListItemType.sql</ProjectItem>
+        </Folder>
+      </Folder>
+      <ProjectItem ReplaceParameters="true" TargetFileName="$basenamespace$.Database.Dev.publish.xml">DatabaseDeployment.publish.xml</ProjectItem>
+      <ProjectItem ReplaceParameters="false" TargetFileName="PostDeployment.sql">PostDeployment.sql</ProjectItem>
+    </Project>
+  </TemplateContent>
+  <WizardExtension>
+    <Assembly>Strata.SolutionTemplate.Wizard.Database, Version=1.0.0.0, Culture=Neutral, PublicKeyToken=24bbc7e9ffc2638b</Assembly>
+    <FullClassName>Strata.SolutionTemplate.Wizard.DatabaseWizard</FullClassName>
+  </WizardExtension>
+</VSTemplate>

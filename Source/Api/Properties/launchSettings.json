@@ -1,0 +1,29 @@
+{
+  "iisSettings": {
+    "anonymousAuthentication": true,
+    "iisExpress": {
+      "applicationUrl": "https://localhost:5295/",
+      "sslPort": 5295
+    },
+    "windowsAuthentication": false
+  },
+  "profiles": {
+    "Api": {
+      "applicationUrl": "https://localhost:5296/",
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "launchBrowser": true,
+      "launchUrl": "api/is-alive"
+    },
+    "IIS Express": {
+      "commandName": "IISExpress",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "launchBrowser": true,
+      "launchUrl": "api/is-alive"
+    }
+  }
+}

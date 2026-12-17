@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.0</TargetFramework>
+
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="dotnet restore&#xD;&#xA;" />
+  </Target>
+  
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="15.5.0" />
+    <PackageReference Include="xunit" Version="2.3.1" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.3.1" />
+    <DotNetCliToolReference Include="dotnet-xunit" Version="2.3.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\$businessprojectname$\$businessprojectname$.csproj" />
+    <ProjectReference Include="..\$datainterfaceprojectname$\$datainterfaceprojectname$.csproj" />
+    <ProjectReference Include="..\$domainprojectname$\$domainprojectname$.csproj" />
+    <ProjectReference Include="..\$domaininterfaceprojectname$\$domaininterfaceprojectname$.csproj" />
+  </ItemGroup>
+
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="dotnet restore&#xD;&#xA;" />
+  </Target>
+
+</Project>

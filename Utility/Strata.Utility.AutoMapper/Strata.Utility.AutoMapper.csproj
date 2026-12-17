@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.0</TargetFramework>
+    <PackageId>Strata.Utility.AutoMapper</PackageId>
+    <PackageVersion>1.0.0</PackageVersion>
+    <Authors>Michael Hansen</Authors>
+    <Description>AutoMapper utility library for configuring mapper based on inherited interface at start</Description>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageReleaseNotes>First release</PackageReleaseNotes>
+    <Copyright>Copyright (c) 2017 Michael Hansen</Copyright>
+    <PackageTags>Utility AutoMapper Mapper</PackageTags>  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="3.2.0" />
+  </ItemGroup>
+
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="dotnet restore&#xD;&#xA;" />
+  </Target>
+
+</Project>
