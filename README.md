@@ -7,6 +7,8 @@ A Visual Studio extension (VSIX) that creates a complete multi-project, layered 
 
 I built it to remove the setup I kept repeating at the start of every new web project. It also keeps the same architecture across projects.
 
+The generated projects use the companion [Strata.Utility libraries](https://github.com/mihansen-az/dotnet-utility-library-2018) for AutoMapper conventions and enum metadata.
+
 ## What it generates
 
 ```
